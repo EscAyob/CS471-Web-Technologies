@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 9 Task 4 {% endblock title %}
+
+{% block content %}
+<h1>Book Price Statistics Per Publisher</h1>
+{% for pub in publishers %}
+    <p>{{ pub.name }} - Avg: {{ pub.avg_price|floatformat:2 }}, Min: {{ pub.min_price }}, Max: {{ pub.max_price }}</p>
+    <hr>
+{% endfor %}
+{% endblock content %}
