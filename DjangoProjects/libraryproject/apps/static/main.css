@@ -1,0 +1,90 @@
+.qu-link {
+    display: block;
+    padding: 15px;
+    text-align: center;
+    text-decoration: underline;
+    font-size: 16px;
+}
+
+#link1 {
+    background-color: #b4f8b4;
+    color: red;
+}
+
+#link2 {
+    background-color: #555555;
+    color: yellow;
+}
+
+#link3 {
+    background-color: #000000;
+    color: white;
+}
+
+#link1:visited {
+    color: red;
+}
+
+#link2:visited {
+    color: yellow;
+}
+
+#link3:visited {
+    color: white;
+}
+
+.qu-link:hover {
+    opacity: 0.85;
+}
+
+.qu-link:active {
+    background-color: #333333;
+    color: orange;
+}
+h1.formatting-title {
+    background-color: #f0f0f0;
+    color: #2c7a2c;
+    padding: 15px;
+    font-size: 28px;
+}
+
+h1.listing-title {
+    background-color: #6a8d92;
+    color: white;
+    padding: 15px;
+    font-size: 28px;
+}
+table {
+    border-collapse: collapse;
+    margin: 20px auto;
+}
+
+.fruits-table th,
+.fruits-table td {
+    border: 1px solid #000000;
+    padding: 5px 15px;
+    text-align: left;
+}
+
+.fruits-table th {
+    text-align: center;
+    font-weight: bold;
+}
+
+.camelid-table th,
+.camelid-table td {
+    border: 1px solid #000000;
+    padding: 8px 15px;
+    text-align: center;
+}
+
+.camelid-table caption {
+    margin-bottom: 8px;
+    font-weight: normal;
+}
+
+.table-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
