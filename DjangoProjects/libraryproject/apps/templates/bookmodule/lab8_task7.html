@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 8 Task 7 {% endblock title %}
+
+{% block content %}
+<h1>Students Per City</h1>
+{% for item in cities %}
+    <p>City: {{ item.city }}, Students Count: {{ item.student_count }}</p>
+    <hr>
+{% endfor %}
+{% endblock content %}
