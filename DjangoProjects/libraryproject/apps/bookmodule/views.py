@@ -1,7 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.db.models import Q, Count, Sum, Avg, Max, Min
 from .models import Book, Address, Student, Publisher, Author, Lab9Book
+from .forms import BookForm
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -132,3 +133,33 @@ def lab9_task6(request):
         )
     )
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
+
+def lab10_listbooks(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab10_listbooks.html', {'books': books})
+
+def lab10_addbook(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab10_listbooks')
+    else:
+        form = BookForm()
+    return render(request, 'bookmodule/lab10_addbook.html', {'form': form})
+
+def lab10_editbook(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab10_listbooks')
+    else:
+        form = BookForm(instance=book)
+    return render(request, 'bookmodule/lab10_editbook.html', {'form': form})
+
+def lab10_deletebook(request, id):
+    book = get_object_or_404(Book, id=id)
+    book.delete()
+    return redirect('books.lab10_listbooks')
